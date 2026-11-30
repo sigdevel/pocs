@@ -4,10 +4,4 @@
 
 https://github.com/fraunhoferhhi/vvdec/issues/481
 
-fix: 
-
-advisory: 
-
-publication: 
-
-oss-security: 
+fix: https://github.com/fraunhoferhhi/vvdec/commit/1c56fed87644fe93b52a5bc83c64c1c69ff82605
