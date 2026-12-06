@@ -1,0 +1,46 @@
+[32mTrack Importing RawVideo - Width 320 Height 240 FPS 30/1
+[0m[32mXMT: MPEG-4 (XMT) Scene Parsing
+[0m[33m[XMT Parsing] Warning: descriptor ES_Descriptor defined outside scene scope - skipping (line 27)
+[0m[33m[XMT Parsing] Warning: descriptor ES_Descriptor defined outside scene scope - skipping (line 37)
+[0mXMT Parsing: |==                  | (14/100)XMT Parsing: |=====               | (28/100)[31mService bifs-externproto-nood-lib.bt#GEOMETRY_PROTO Cannot find filter for service: Requested URL is not valid or cannot be found
+[0m[33m[XMT Parsing] Warning: Node N13 has been defined several times - IDs may get corrupted (line 302)
+[0m[33m[XMT Parsing] Warning: Unknown field "poinmp4vt" for node Coordinate2D - skipping (line 353)
+[0mXMT Parsing: |========            | (43/100)XMT Parsing: |===========         | (57/100)[33m[XMT Parsing] Warning: Node type VisibilitySensor doesn't match type Script of node N28 (line 550)
+[0mXMT Parsing: |==============      | (72/100)[33m[XMT Parsing] Invalid child descriptor (line 687)
+[0m[33m[XMT Parsing] Invalid child descriptor (line 690)
+[0mXMT Parsing: |=================   | (86/100)[33m[XMT Parsing] Warning: Cannot find Object Descriptor od10 - skipping (line 705)
+[0m[33m[XMT Parsing] Warning: Cannot locate proto 3 - skipping (line 786)
+[0mXMT Parsing: |=================== | (99/100)XMT Parsing: |====================| (100/100)                                                   [33m[XMT Parsing] WARNING: OD ID 1 not assigned (line 796)
+[0m[31m[JS] [0m[31mSyntaxError: unexpected character[0m[31m
+[0m[31m    at inline_script:1:848
+
+[0m[31mService gpac:///run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/pocs/auxiliary_files/logo.png Cannot find filter for service: Requested URL is not valid or cannot be found
+[0m[31mService ../auxiliary_files/logo.png Cannot find filter for service: Requested URL is not valid or cannot be found
+[0m[31mService gpac:///run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/pocs/auxiliary_files/logo.jpg Cannot find filter for service: Requested URL is not valid or cannot be found
+[0mAddressSanitizer:DEADLYSIGNAL
+=================================================================
+==2482766==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x71b966863488 bp 0x6e296541c388 sp 0x7ffc673b3290 T0)
+==2482766==The signal is caused by a READ memory access.
+==2482766==Hint: address points to the zero page.
+    #0 0x71b966863488 in gf_node_replace_child scenegraph/base_scenegraph.c:2534
+    #1 0x71b96686edf5 in gf_sg_command_apply scenegraph/commands.c:375
+    #2 0x71b9675bb11d in ctxload_process filters/load_bt_xmt.c:646
+    #3 0x71b9672eb2b3 in gf_filter_process_task filter_core/filter.c:3257
+    #4 0x71b9672bfef1 in gf_fs_thread_proc filter_core/filter_session.c:2420
+    #5 0x71b9672c4fae in gf_fs_run filter_core/filter_session.c:2728
+    #6 0x71b966e6ce05 in gf_media_import media_tools/media_import.c:1639
+    #7 0x583acd149ecc in import_file /run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/applications/mp4box/fileimport.c:1733
+    #8 0x583acd104af9 in do_add_cat /run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/applications/mp4box/mp4box.c:4695
+    #9 0x583acd106fb3 in mp4box_main /run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/applications/mp4box/mp4box.c:6459
+    #10 0x71b96602a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #11 0x71b96602a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #12 0x583acd0e5f74 in _start (/run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/bin/gcc/MP4Box+0x50f74) (BuildId: e286271685c0dc408132a2b5b3ffa7c2f91595b5)
+
+==2482766==Register values:
+rax = 0x0000000000000000  rbx = 0x00006dd9653ed410  rcx = 0x0000000000000000  rdx = 0x0000000000000000  
+rdi = 0x0000000000000000  rsi = 0x00006e296541c388  rbp = 0x00006e296541c388  rsp = 0x00007ffc673b3290  
+ r8 = 0x0000000000000000   r9 = 0x00006db9644064c0  r10 = 0x0000000000000024  r11 = 0x00006db964406144  
+r12 = 0x00006e296541c380  r13 = 0x00006db9644064c0  r14 = 0x0000000000000000  r15 = 0x00006dd9653ed418  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV scenegraph/base_scenegraph.c:2534 in gf_node_replace_child
+==2482766==ABORTING
