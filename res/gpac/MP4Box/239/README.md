@@ -2,12 +2,4 @@
 
 26.08-DEV-rev519-g8317a02d1-master
 
-TBD
-
-fix: 
-
-advisory: 
-
-publication: 
-
-oss-security:
+https://github.com/gpac/gpac/issues/4148
