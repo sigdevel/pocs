@@ -1,0 +1,16 @@
+[Core] Cannot load dynamic module gsm_validator from static build.
+[Core] Cannot load library gsm_validator
+Track Importing RawVideo - Width 320 Height 240 FPS 30/1
+XMT: MPEG-4 (XMT) Scene Parsing
+XMT Parsing: |==                  | (12/100)XMT Parsing: |====                | (24/100)Service bifs-externproto-nood-lib.bt#GEOMETRY_PROTO Cannot find filter for service: Requested URL is not valid or cannot be found
+[XMT Parsing] Warning: Node N13 has been defined several times - IDs may get corrupted (line 302)
+XMT Parsing: |=======             | (37/100)[XMT Parsing] Warning: Unknown field "expiratrepeatS" for node CacheTexture - skipping (line 430)
+[XMT Parsing] Warning: Unknown field "expiratrepeatS" for node CacheTexture - skipping (line 430)
+XMT Parsing: |==========          | (50/100)XMT Parsing: |============        | (62/100)[XMT Parsing] Warning: Node N0 has been defined several times - IDs may get corrupted (line 697)
+[XMT Parsing] Warning: Node N1 has been defined several times - IDs may get corrupted (line 698)
+[XMT Parsing] Warning: Node N2 has been defined several times - IDs may get corrupted (line 700)
+XMT Parsing: |===============     | (75/100)Service bifs-externproto-noƒod-lib.bt#GEOMETRY_PROTO Cannot find filter for service: Requested URL is not valid or cannot be found
+[XMT Parsing] Warning: Node N13 has been defined several times - IDs may get corrupted (line 817)
+XMT Parsing: |=================   | (87/100)XMT Parsing: |==================  | (94/100)XMT Parsing: |====================| (100/100)                                                   Service gpac:///home/user/Documents/GitHub/CVE_bug_Tracker/triaging_data/Gpac/Mp4box/in_progress_vendor/auxiliary_files/logo.png Cannot find filter for service: Requested URL is not valid or cannot be found
+Service gpac:///home/user/Documents/GitHub/CVE_bug_Tracker/triaging_data/Gpac/Mp4box/in_progress_vendor/auxiliary_files/logo.png Cannot find filter for service: Requested URL is not valid or cannot be found
+Service ../auxiliary_files/logo.png Cannot find filter for service: Requested URL is not valid or cannot be found

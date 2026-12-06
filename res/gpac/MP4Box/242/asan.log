@@ -1,0 +1,79 @@
+[32mXMT: MPEG-4 (XMT) Scene Parsing
+[0mXMT Parsing: |==                  | (13/100)XMT Parsing: |=====               | (27/100)[31mService bifs-externproto-nood-lib.bt#GEOMETRY_PROTO Cannot find filter for service: Requested URL is not valid or cannot be found
+[0m[33m[XMT Parsing] Warning: Node N13 has been defined several times - IDs may get corrupted (line 327)
+[0mXMT Parsing: |========            | (40/100)XMT Parsing: |==========          | (54/100)XMT Parsing: |=============       | (67/100)XMT Parsing: |================    | (81/100)XMT Parsing: |=================== | (95/100)XMT Parsing: |=================== | (99/100)XMT Parsing: |====================| (100/100)                                                   [31m[JS] [0m[31mSyntaxError: unexpected token in expression: ''[0m[31m
+[0m[31m    at inline_script:1:417
+
+[0m[31mService gpac:///run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/auxiliary_files/logo.jpg Cannot find filter for service: Requested URL is not valid or cannot be found
+[0m[31mService ../auxiliary_files/logo.png Cannot find filter for service: Requested URL is not valid or cannot be found
+[0m[32mXMT: MPEG-4 (XMT) Scene Parsing
+[0mXMT Parsing: |==                  | (13/100)[33m[XMT Parsing] Warning: Node N0 has been defined several times - IDs may get corrupted (line 207)
+[0m[33m[XMT Parsing] Warning: Node N1 has been defined several times - IDs may get corrupted (line 208)
+[0m[33m[XMT Parsing] Warning: Node N2 has been defined several times - IDs may get corrupted (line 210)
+[0mXMT Parsing: |=====               | (27/100)[33m[XMT Parsing] Warning: Node N13 has been defined several times - IDs may get corrupted (line 327)
+[0mXMT Parsing: |========            | (40/100)XMT Parsing: |==========          | (54/100)XMT Parsing: |=============       | (67/100)XMT Parsing: |================    | (81/100)XMT Parsing: |=================== | (95/100)XMT Parsing: |=================== | (99/100)XMT Parsing: |====================| (100/100)                                                   [31mService gpac:///run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/auxiliary_files/logo.jpg Cannot find filter for service: Requested URL is not valid or cannot be found
+[0m=================================================================
+==2499032==ERROR: AddressSanitizer: heap-use-after-free on address 0x70412fde0cc0 at pc 0x72e13125f6bd bp 0x7ffd385e6220 sp 0x7ffd385e6210
+READ of size 8 at 0x70412fde0cc0 thread T0
+    #0 0x72e13125f6bc in gf_sg_reset scenegraph/base_scenegraph.c:586
+    #1 0x72e13125f6bc in gf_sg_reset scenegraph/base_scenegraph.c:387
+    #2 0x72e13125f955 in gf_sg_del scenegraph/base_scenegraph.c:164
+    #3 0x72e131326d47 in gf_sg_proto_del scenegraph/vrml_proto.c:159
+    #4 0x72e13126ab0f in gf_sg_command_del scenegraph/commands.c:131
+    #5 0x72e1319aea83 in gf_sm_au_del scene_manager/scene_manager.c:113
+    #6 0x72e1319aea83 in gf_sm_reset_stream scene_manager/scene_manager.c:126
+    #7 0x72e1319aea83 in gf_sm_delete_stream scene_manager/scene_manager.c:133
+    #8 0x72e1319aea83 in gf_sm_del scene_manager/scene_manager.c:147
+    #9 0x72e131fb6644 in ctxload_finalize filters/load_bt_xmt.c:872
+    #10 0x72e131cfbecf in gf_filter_remove_task filter_core/filter.c:3851
+    #11 0x72e131cbfef1 in gf_fs_thread_proc filter_core/filter_session.c:2420
+    #12 0x72e131cc4fae in gf_fs_run filter_core/filter_session.c:2728
+    #13 0x72e13186a91e in gf_media_import media_tools/media_import.c:1305
+    #14 0x57485250eced in convert_file_info /run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/applications/mp4box/fileimport.c:131
+    #15 0x5748524ddfb0 in mp4box_main /run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/applications/mp4box/mp4box.c:6657
+    #16 0x72e130a2a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #17 0x72e130a2a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #18 0x5748524b8f74 in _start (/run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/bin/gcc/MP4Box+0x50f74) (BuildId: e286271685c0dc408132a2b5b3ffa7c2f91595b5)
+
+0x70412fde0cc0 is located 64 bytes inside of 528-byte region [0x70412fde0c80,0x70412fde0e90)
+freed by thread T0 here:
+    #0 0x72e132d2a3ff in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:51
+    #1 0x72e131b4dfbd in gf_scene_del compositor/scene.c:375
+
+previously allocated by thread T0 here:
+    #0 0x72e132d2b60f in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:67
+    #1 0x72e131256b9e in gf_sg_new scenegraph/base_scenegraph.c:53
+
+SUMMARY: AddressSanitizer: heap-use-after-free scenegraph/base_scenegraph.c:586 in gf_sg_reset
+Shadow bytes around the buggy address:
+  0x70412fde0a00: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x70412fde0a80: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x70412fde0b00: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x70412fde0b80: fd fd fd fd fd fd fd fd fd fa fa fa fa fa fa fa
+  0x70412fde0c00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+=>0x70412fde0c80: fd fd fd fd fd fd fd fd[fd]fd fd fd fd fd fd fd
+  0x70412fde0d00: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x70412fde0d80: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x70412fde0e00: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x70412fde0e80: fd fd fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x70412fde0f00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==2499032==ABORTING

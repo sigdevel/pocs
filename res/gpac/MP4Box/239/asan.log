@@ -1,0 +1,73 @@
+[32mTrack Importing RawVideo - Width 320 Height 240 FPS 30/1
+[0m[32mXMT: MPEG-4 (XMT) Scene Parsing
+[0mXMT Parsing: |==                  | (13/100)[33m[XMT Parsing] Warning: Unknown field "EF" for node Background2D - skipping (line 204)
+[0mXMT Parsing: |=====               | (27/100)[31mService bifs-externproto-nood-lib.bt#GEOMETRY_PROTO Cannot find filter for service: Requested URL is not valid or cannot be found
+[0m[33m[XMT Parsing] Warning: Node N13 has been defined several times - IDs may get corrupted (line 323)
+[0mXMT Parsing: |========            | (40/100)XMT Parsing: |==========          | (54/100)XMT Parsing: |=============       | (68/100)XMT Parsing: |================    | (81/100)[33m[XMT Parsing] Invalid child descriptor (line 716)
+[0m[33m[XMT Parsing] Invalid child descriptor (line 719)
+[0mXMT Parsing: |=================== | (95/100)XMT Parsing: |=================== | (99/100)XMT Parsing: |====================| (100/100)                                                   [31m[JS] [0m[31mSyntaxError: unexpected token in expression: ''[0m[31m
+[0m[31m    at inline_script:1:417
+
+[0m[31mService gpac:///run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/pocs/auxiliary_files/logo.png Cannot find filter for service: Requested URL is not valid or cannot be found
+[0mImport: |                    | (00/100)[31mService gpac:///run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/pocs/auxiliary_files/logo.jpg Cannot find filter for service: Requested URL is not valid or cannot be found
+[0m=================================================================
+==2492074==ERROR: AddressSanitizer: heap-use-after-free on address 0x7a6b5d3ee390 at pc 0x7e3b5f12cb8b bp 0x7ffe5a05aae0 sp 0x7ffe5a05aad0
+READ of size 4 at 0x7a6b5d3ee390 thread T0
+    #0 0x7e3b5f12cb8a in gf_event_target_get_node compositor/media_object.c:1670
+    #1 0x7e3b5f14f7ef in gf_scene_remove_object compositor/scene.c:692
+    #2 0x7e3b5f1433a9 in gf_odm_disconnect compositor/object_manager.c:256
+    #3 0x7e3b5f134cca in scene_ns_remove_object compositor/scene_ns.c:437
+    #4 0x7e3b5f2a04a3 in gf_fs_user_task filter_core/filter_session.c:4522
+    #5 0x7e3b5f2bfef1 in gf_fs_thread_proc filter_core/filter_session.c:2420
+    #6 0x7e3b5f2c4fae in gf_fs_run filter_core/filter_session.c:2728
+    #7 0x7e3b5ee6ce05 in gf_media_import media_tools/media_import.c:1639
+    #8 0x557fdc039ecc in import_file /run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/applications/mp4box/fileimport.c:1733
+    #9 0x557fdbff4af9 in do_add_cat /run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/applications/mp4box/mp4box.c:4695
+    #10 0x557fdbff6fb3 in mp4box_main /run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/applications/mp4box/mp4box.c:6459
+    #11 0x7e3b5e02a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #12 0x7e3b5e02a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #13 0x557fdbfd5f74 in _start (/run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/bin/gcc/MP4Box+0x50f74) (BuildId: e286271685c0dc408132a2b5b3ffa7c2f91595b5)
+
+0x7a6b5d3ee390 is located 16 bytes inside of 24-byte region [0x7a6b5d3ee380,0x7a6b5d3ee398)
+freed by thread T0 here:
+    #0 0x7e3b6032a3ff in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:51
+    #1 0x7e3b5e859ea5 in gf_node_free scenegraph/base_scenegraph.c:1688
+
+previously allocated by thread T0 here:
+    #0 0x7e3b6032b60f in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:67
+    #1 0x7e3b5ea08332 in gf_dom_event_target_new scenegraph/dom_events.c:953
+    #2 0x7e3b5ea08332 in gf_dom_event_get_target_from_node scenegraph/dom_events.c:979
+
+SUMMARY: AddressSanitizer: heap-use-after-free compositor/media_object.c:1670 in gf_event_target_get_node
+Shadow bytes around the buggy address:
+  0x7a6b5d3ee100: fa fa fd fd fd fd fa fa fd fd fd fd fa fa fd fd
+  0x7a6b5d3ee180: fd fd fa fa fd fd fd fd fa fa fd fd fd fd fa fa
+  0x7a6b5d3ee200: fd fd fd fd fa fa fd fd fd fd fa fa 00 00 00 00
+  0x7a6b5d3ee280: fa fa fd fd fd fd fa fa fd fd fd fa fa fa fd fd
+  0x7a6b5d3ee300: fd fd fa fa fd fd fd fa fa fa fd fd fd fd fa fa
+=>0x7a6b5d3ee380: fd fd[fd]fa fa fa 00 00 04 fa fa fa 00 00 00 fa
+  0x7a6b5d3ee400: fa fa fd fd fd fd fa fa 00 00 00 00 fa fa 00 00
+  0x7a6b5d3ee480: 00 fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7a6b5d3ee500: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7a6b5d3ee580: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7a6b5d3ee600: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==2492074==ABORTING

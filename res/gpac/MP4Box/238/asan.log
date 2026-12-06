@@ -1,0 +1,31 @@
+[0m[32m[FileList] Switching to file  #/T4?T&& @ttpout &&   ###00 :mime=*:NT4:/?T4:LT?T4:TTTTTTTTTTT?T4:LT4::/TTT4:LT4:/?T4:LT4::#00 @&    dashin &&    ####&00, ;O;] E/?T4:LT=?@4:NT4:/?T4:LT?T4:LT4:://P;:;] E/?T4:LT=?@4:NT4:/?T4:LT4?TO:LT4:://P;::;T4:;TTTTTTTTTTTTTTTTTTTTT4:LT4:/?T4:LT4:://////P;:;] E/?T4:LT=?@4/////P;:;] D/?T4:LT=?@4TTTTT:LT4:://P;O;] E/?T4:LT=?@4:NT4:/?T4:LT?T4:LT4:://P;:;] E/?T4:LT=?@4:NT4:/?T4:LT4?II000  #&00 n&     ####&0I0fragDepth0:0000:00I0I0:0000:00##00 @&    dashin &&    ####
+[0mAddressSanitizer:DEADLYSIGNAL
+=================================================================
+==2496125==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000008 (pc 0x751d27a6985d bp 0x71fd25be4480 sp 0x7ffe362da480 T0)
+==2496125==The signal is caused by a READ memory access.
+==2496125==Hint: address points to the zero page.
+    #0 0x751d27a6985d in gf_filter_pidinst_update_stats filter_core/filter_pid.c:7224
+    #1 0x751d27a6985d in gf_filter_pid_drop_packet filter_core/filter_pid.c:7365
+    #2 0x751d27a8b597 in gf_filter_pid_set_discard filter_core/filter_pid.c:9600
+    #3 0x751d27aefb0e in gf_filter_abort filter_core/filter.c:5760
+    #4 0x751d27ca6bf5 in filelist_load_next filters/filelist.c:1342
+    #5 0x751d27cb5e3f in filelist_process filters/filelist.c:2118
+    #6 0x751d27aeb2b3 in gf_filter_process_task filter_core/filter.c:3257
+    #7 0x751d27abfef1 in gf_fs_thread_proc filter_core/filter_session.c:2420
+    #8 0x751d27ac4fae in gf_fs_run filter_core/filter_session.c:2728
+    #9 0x751d2766ce05 in gf_media_import media_tools/media_import.c:1639
+    #10 0x63b5801cdecc in import_file /run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/applications/mp4box/fileimport.c:1733
+    #11 0x63b580188af9 in do_add_cat /run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/applications/mp4box/mp4box.c:4695
+    #12 0x63b58018afb3 in mp4box_main /run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/applications/mp4box/mp4box.c:6459
+    #13 0x751d2682a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #14 0x751d2682a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #15 0x63b580169f74 in _start (/run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/bin/gcc/MP4Box+0x50f74) (BuildId: e286271685c0dc408132a2b5b3ffa7c2f91595b5)
+
+==2496125==Register values:
+rax = 0x000072ad25bf5e80  rbx = 0x0000000000000000  rcx = 0x000000000054472c  rdx = 0x0000000000000000  
+rdi = 0x0000000000000008  rsi = 0x0000000000000001  rbp = 0x000071fd25be4480  rsp = 0x00007ffe362da480  
+ r8 = 0x0000000000000000   r9 = 0x0000000000000000  r10 = 0x0000000000000000  r11 = 0x0000000000000000  
+r12 = 0x0000724d25e10040  r13 = 0x0000724d25e10058  r14 = 0x0000000000000000  r15 = 0x000071fd25be4508  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV filter_core/filter_pid.c:7224 in gf_filter_pidinst_update_stats
+==2496125==ABORTING
