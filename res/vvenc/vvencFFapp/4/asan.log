@@ -1,0 +1,27 @@
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==203430==ERROR: AddressSanitizer: SEGV on unknown address (pc 0x56b61bcd12f7 bp 0x7ffcb0450350 sp 0x7ffcb0450220 T0)
+==203430==The signal is caused by a READ memory access.
+==203430==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.
+    #0 0x56b61bcd12f7 in std::_Bit_reference::operator bool() const /usr/lib/gcc/x86_64-linux-gnu/16/../../../../include/c++/16/bits/stl_bvector.h:106:17
+    #1 0x56b61bcd12f7 in vvenc::GOPCfg::xSetSTSA(std::vector<vvenc::GOPEntry, std::allocator<vvenc::GOPEntry>>&, std::vector<int, std::allocator<int>> const&) const /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/GOPCfg.cpp:888:32
+    #2 0x56b61bcc1487 in vvenc::GOPCfg::xCreateGopList(int, int, int, vvencGOPEntry const*, std::vector<vvenc::GOPEntry, std::allocator<vvenc::GOPEntry>> const*, std::vector<vvenc::GOPEntry, std::allocator<vvenc::GOPEntry>>&) const /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/GOPCfg.cpp:607:3
+    #3 0x56b61bcbb4c2 in vvenc::GOPCfg::initGopList(int, bool, int, int, int, bool, vvencGOPEntry const*, vvencMCTF const&, int, int, int) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/GOPCfg.cpp:84:5
+    #4 0x56b61b32f149 in vvenc::PreProcess::init(vvenc::VVEncCfg const&, bool) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/PreProcess.cpp:79:12
+    #5 0x56b61b31e007 in vvenc::EncLib::initPass(int, char const*) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/EncLib.cpp:246:17
+    #6 0x56b61b1fd2d6 in vvenc::VVEncImpl::init(vvenc_config*) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/vvenc/vvencimpl.cpp:167:16
+    #7 0x56b61b1763ce in vvenc_encoder_open /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/vvenc/vvenc.cpp:229:16
+    #8 0x56b61b022a45 in EncApp::encode() /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/App/vvencFFapp/EncApp.cpp:215:14
+    #9 0x56b61b16f729 in main /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/App/vvencFFapp/encmain.cpp:116:23
+    #10 0x7aa4f962a600 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:59:16
+    #11 0x7aa4f962a717 in __libc_start_main csu/../csu/libc-start.c:360:3
+    #12 0x56b61af36370 in _start (/run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/build/bin/vvencFFapp+0x4fb370) (BuildId: 4c77902eaf90c2cd4d16768f655fe35474aa59a5)
+
+==203430==Register values:
+rax = 0x04000ed89f13c0dd  rbx = 0x00007ffcb0450220  rcx = 0x0000000000000001  rdx = 0x000076c4f89e0600  
+rdi = 0x00007904f89e02a8  rsi = 0x000076a4f7762b70  rbp = 0x00007ffcb0450350  rsp = 0x00007ffcb0450220  
+ r8 = 0x000076e4f89f1f90   r9 = 0x00000edc9f13e3f3  r10 = 0x00000edc9f13e3f2  r11 = 0x0000000000000168  
+r12 = 0x0800000000000000  r13 = 0x200076c4f89e06e8  r14 = 0x000076c4f89e06f0  r15 = 0xfffffffffffffffb  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/GOPCfg.cpp:888:32 in vvenc::GOPCfg::xSetSTSA(std::vector<vvenc::GOPEntry, std::allocator<vvenc::GOPEntry>>&, std::vector<int, std::allocator<int>> const&) const
+==203430==ABORTING

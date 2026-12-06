@@ -1,0 +1,14 @@
+InputFile : ./seed.yuv
+InputBitDepth : 8
+InputChromaFormat : 420
+FrameRate : 60
+SourceWidth : 64
+SourceHeight : 64
+FramesToBeEncoded : 2
+GOPSize : 2
+IntraPeriod : 32
+DecodingRefreshType : 1
+QP : 32
+Profile : auto
+InternalBitDepth : 10
+Frame1 : B 32 0 0.0 0.0 0 0 1.0 0 0 0 0 0 0 0 2 2 32 64 2 2 -32 32

@@ -1,0 +1,60 @@
+=================================================================
+==203396==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x74f845ff6f68 at pc 0x5f33d60a8015 bp 0x7ffdde23c330 sp 0x7ffdde23c328
+READ of size 8 at 0x74f845ff6f68 thread T0
+    #0 0x5f33d60a8014 in vvenc::GOPCfg::xAddRefPicsBckwd(std::vector<int, std::allocator<int>>&, vvenc::GOPEntry const*, std::vector<vvenc::GOPEntry*, std::allocator<vvenc::GOPEntry*>> const&) const /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/GOPCfg.cpp:1089:32
+    #1 0x5f33d60973a5 in vvenc::GOPCfg::xCreateGopList(int, int, int, vvencGOPEntry const*, std::vector<vvenc::GOPEntry, std::allocator<vvenc::GOPEntry>> const*, std::vector<vvenc::GOPEntry, std::allocator<vvenc::GOPEntry>>&) const /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/GOPCfg.cpp:448:7
+    #2 0x5f33d60944c2 in vvenc::GOPCfg::initGopList(int, bool, int, int, int, bool, vvencGOPEntry const*, vvencMCTF const&, int, int, int) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/GOPCfg.cpp:84:5
+    #3 0x5f33d5708149 in vvenc::PreProcess::init(vvenc::VVEncCfg const&, bool) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/PreProcess.cpp:79:12
+    #4 0x5f33d56f7007 in vvenc::EncLib::initPass(int, char const*) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/EncLib.cpp:246:17
+    #5 0x5f33d55d62d6 in vvenc::VVEncImpl::init(vvenc_config*) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/vvenc/vvencimpl.cpp:167:16
+    #6 0x5f33d554f3ce in vvenc_encoder_open /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/vvenc/vvenc.cpp:229:16
+    #7 0x5f33d53fba45 in EncApp::encode() /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/App/vvencFFapp/EncApp.cpp:215:14
+    #8 0x5f33d5548729 in main /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/App/vvencFFapp/encmain.cpp:116:23
+    #9 0x78c846c2a600 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:59:16
+    #10 0x78c846c2a717 in __libc_start_main csu/../csu/libc-start.c:360:3
+    #11 0x5f33d530f370 in _start (/run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/build/bin/vvencFFapp+0x4fb370) (BuildId: 4c77902eaf90c2cd4d16768f655fe35474aa59a5)
+
+0x74f845ff6f68 is located 32 bytes after 24-byte region [0x74f845ff6f30,0x74f845ff6f48)
+allocated by thread T0 here:
+    #0 0x5f33d53f8b41 in operator new(unsigned long) (/run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/build/bin/vvencFFapp+0x5e4b41) (BuildId: 4c77902eaf90c2cd4d16768f655fe35474aa59a5)
+    #1 0x5f33d60b4945 in std::__new_allocator<int>::allocate(unsigned long, void const*) /usr/lib/gcc/x86_64-linux-gnu/16/../../../../include/c++/16/bits/new_allocator.h:162:29
+    #2 0x5f33d60b4945 in std::allocator_traits<std::allocator<int>>::allocate(std::allocator<int>&, unsigned long) /usr/lib/gcc/x86_64-linux-gnu/16/../../../../include/c++/16/bits/alloc_traits.h:638:20
+    #3 0x5f33d60b4945 in std::_Vector_base<int, std::allocator<int>>::_M_allocate(unsigned long) /usr/lib/gcc/x86_64-linux-gnu/16/../../../../include/c++/16/bits/stl_vector.h:389:20
+    #4 0x5f33d60b4945 in std::vector<int, std::allocator<int>>::reserve(unsigned long) /usr/lib/gcc/x86_64-linux-gnu/16/../../../../include/c++/16/bits/vector.tcc:82:22
+    #5 0x5f33d609718a in vvenc::GOPCfg::xCreateGopList(int, int, int, vvencGOPEntry const*, std::vector<vvenc::GOPEntry, std::allocator<vvenc::GOPEntry>> const*, std::vector<vvenc::GOPEntry, std::allocator<vvenc::GOPEntry>>&) const /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/GOPCfg.cpp:433:14
+    #6 0x5f33d60944c2 in vvenc::GOPCfg::initGopList(int, bool, int, int, int, bool, vvencGOPEntry const*, vvencMCTF const&, int, int, int) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/GOPCfg.cpp:84:5
+    #7 0x5f33d5708149 in vvenc::PreProcess::init(vvenc::VVEncCfg const&, bool) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/PreProcess.cpp:79:12
+    #8 0x5f33d56f7007 in vvenc::EncLib::initPass(int, char const*) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/EncLib.cpp:246:17
+    #9 0x5f33d55d62d6 in vvenc::VVEncImpl::init(vvenc_config*) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/vvenc/vvencimpl.cpp:167:16
+    #10 0x5f33d554f3ce in vvenc_encoder_open /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/vvenc/vvenc.cpp:229:16
+    #11 0x5f33d53fba45 in EncApp::encode() /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/App/vvencFFapp/EncApp.cpp:215:14
+    #12 0x5f33d5548729 in main /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/App/vvencFFapp/encmain.cpp:116:23
+    #13 0x78c846c2a600 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:59:16
+    #14 0x78c846c2a717 in __libc_start_main csu/../csu/libc-start.c:360:3
+    #15 0x5f33d530f370 in _start (/run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/build/bin/vvencFFapp+0x4fb370) (BuildId: 4c77902eaf90c2cd4d16768f655fe35474aa59a5)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/GOPCfg.cpp:1089:32 in vvenc::GOPCfg::xAddRefPicsBckwd(std::vector<int, std::allocator<int>>&, vvenc::GOPEntry const*, std::vector<vvenc::GOPEntry*, std::allocator<vvenc::GOPEntry*>> const&) const
+Shadow bytes around the buggy address:
+  0x74f845ff6c80: fa fa fd fd fd fd fa fa 00 00 04 fa fa fa 00 00
+  0x74f845ff6d00: 04 fa fa fa 00 00 04 fa fa fa 00 00 04 fa fa fa
+  0x74f845ff6d80: 00 00 04 fa fa fa 00 00 05 fa fa fa 00 00 04 fa
+  0x74f845ff6e00: fa fa 00 00 05 fa fa fa fd fd fd fd fa fa 00 00
+  0x74f845ff6e80: 00 fa fa fa 00 00 00 fa fa fa 00 00 00 fa fa fa
+=>0x74f845ff6f00: 00 00 00 fa fa fa 00 00 00 fa fa fa fa[fa]fa fa
+  0x74f845ff6f80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x74f845ff7000: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x74f845ff7080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x74f845ff7100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x74f845ff7180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6

@@ -1,0 +1,8 @@
+InputFile : ./seed.yuv
+InputBitDepth : 8
+InputChromaFormat : 420
+FrameRate : 60
+SourceWidth : 64
+SourceHeight : 64
+FramesToBeEncoded : 2
+QP : nan

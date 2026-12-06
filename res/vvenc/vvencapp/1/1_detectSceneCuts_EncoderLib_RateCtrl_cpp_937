@@ -1,0 +1,3 @@
+{"version":"1.15.0-dev","SourceWidth":64,"SourceHeight":64,"CTUSize":128,"GOPSize":32,"IntraPeriod":32,"PQPA":false,"QP":32,"RCInitialQP":0}
+{"poc":0,"qp":30,"lambda":1.0,"visActY":100,"numBits":1000,"psnrY":40.0,"isIntra":true,"tempLayer":0,"isStartOfIntra":true,"isStartOfGop":true,"gopNum":0,"scType":0}
+{"poc":1,"qp":30,"lambda":1.0,"visActY":100,"numBits":1000,"psnrY":40.0,"isIntra":false,"tempLayer":100000,"isStartOfIntra":false,"isStartOfGop":false,"gopNum":0,"scType":1}

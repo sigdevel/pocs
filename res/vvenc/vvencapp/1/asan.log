@@ -1,0 +1,60 @@
+/run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/RateCtrl.cpp:937:29: runtime error: index 100000 out of bounds for type 'bool[8]'
+    #0 0x63e16aa243a1 in vvenc::RateCtrl::detectSceneCuts() /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/RateCtrl.cpp:937:29
+    #1 0x63e16aa226ca in vvenc::RateCtrl::xProcessFirstPassData(bool, int) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/RateCtrl.cpp:814:3
+    #2 0x63e16aa21698 in vvenc::RateCtrl::processFirstPassData(bool, int) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/RateCtrl.cpp
+    #3 0x63e16a9ea84a in vvenc::EncLib::initPass(int, char const*) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/EncLib.cpp:228:19
+    #4 0x63e16a8ca4b1 in vvenc::VVEncImpl::initPass(int, char const*) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/vvenc/vvencimpl.cpp:200:18
+    #5 0x63e16a6f8116 in main /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/App/vvencapp/vvencapp.cpp:309:12
+    #6 0x779cb3a2a600 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:59:16
+    #7 0x779cb3a2a717 in __libc_start_main csu/../csu/libc-start.c:360:3
+    #8 0x63e16a60ab10 in _start (/run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/build/bin/vvencapp+0x4e3b10) (BuildId: 6bed590bac5c9b10ff1121f595ece0842960a20f)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/RateCtrl.cpp:937:29 
+/run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/RateCtrl.cpp:938:5: runtime error: index 100000 out of bounds for type 'bool[8]'
+    #0 0x63e16aa244bb in vvenc::RateCtrl::detectSceneCuts() /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/RateCtrl.cpp:938:27
+    #1 0x63e16aa226ca in vvenc::RateCtrl::xProcessFirstPassData(bool, int) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/RateCtrl.cpp:814:3
+    #2 0x63e16aa21698 in vvenc::RateCtrl::processFirstPassData(bool, int) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/RateCtrl.cpp
+    #3 0x63e16a9ea84a in vvenc::EncLib::initPass(int, char const*) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/EncLib.cpp:228:19
+    #4 0x63e16a8ca4b1 in vvenc::VVEncImpl::initPass(int, char const*) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/vvenc/vvencimpl.cpp:200:18
+    #5 0x63e16a6f8116 in main /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/App/vvencapp/vvencapp.cpp:309:12
+    #6 0x779cb3a2a600 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:59:16
+    #7 0x779cb3a2a717 in __libc_start_main csu/../csu/libc-start.c:360:3
+    #8 0x63e16a60ab10 in _start (/run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/build/bin/vvencapp+0x4e3b10) (BuildId: 6bed590bac5c9b10ff1121f595ece0842960a20f)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/RateCtrl.cpp:938:5 
+/run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/CommonLib/DepQuant.cpp:769:46: runtime error: 8.58993e+10 is outside the range of representable values of type 'unsigned int'
+    #0 0x63e16b001b77 in vvenc::DQIntern::Quantizer::initQuantBlock(vvenc::TransformUnit const&, vvenc::ComponentID, vvenc::QpParam const&, double, int) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/CommonLib/DepQuant.cpp:769:46
+    #1 0x63e16b001f0c in vvenc::DQIntern::Quantizer::initQuantBlock(vvenc::TransformUnit const&, vvenc::ComponentID, vvenc::QpParam const&, double, vvenc::DQIntern::QuantBlockMemo&) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/CommonLib/DepQuant.cpp:789:5
+    #2 0x63e16b0068a5 in vvenc::DepQuant::xQuantDQ(vvenc::TransformUnit&, vvenc::AreaBuf<int const> const&, vvenc::ComponentID, vvenc::QpParam const&, double, vvenc::Ctx const&, int&, bool, int*) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/CommonLib/DepQuant.cpp:1178:11
+    #3 0x63e16b00f763 in vvenc::DepQuant::quant(vvenc::TransformUnit&, vvenc::ComponentID, vvenc::AreaBuf<int const> const&, int&, vvenc::QpParam const&, vvenc::Ctx const&) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/CommonLib/DepQuant.cpp:1523:5
+    #4 0x63e16b5835f0 in vvenc::TrQuant::xQuant(vvenc::TransformUnit&, vvenc::ComponentID, vvenc::AreaBuf<int const> const&, int&, vvenc::QpParam const&, vvenc::Ctx const&) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/CommonLib/TrQuant.cpp:773:12
+    #5 0x63e16b5835f0 in vvenc::TrQuant::transformNxN(vvenc::TransformUnit&, vvenc::ComponentID, vvenc::QpParam const&, int&, vvenc::Ctx const&, bool, vvenc::LfnstPrimary) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/CommonLib/TrQuant.cpp:827:3
+    #6 0x63e16b6a23aa in vvenc::IntraSearch::xIntraCodingTUBlock(vvenc::TransformUnit&, vvenc::ComponentID, bool, unsigned long&, unsigned int*, vvenc::UnitBuf<short>*, bool, vvenc::QpParam const*, bool, vvenc::LfnstPrimary) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/IntraSearch.cpp:1530:18
+    #7 0x63e16b688c7a in vvenc::IntraSearch::xIntraCodingLumaQT(vvenc::CodingStructure&, vvenc::Partitioner&, vvenc::UnitBuf<short>*, double, int, bool, vvenc::Ctx const&) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/IntraSearch.cpp:1865:11
+    #8 0x63e16b680711 in vvenc::IntraSearch::xEstIntraPredLumaQT(vvenc::CodingUnit&, vvenc::Partitioner&, double) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/IntraSearch.cpp:726:7
+    #9 0x63e16b67dab5 in vvenc::IntraSearch::estIntraPredLumaQT(vvenc::CodingUnit&, vvenc::Partitioner&, double) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/IntraSearch.cpp:503:28
+    #10 0x63e16b6070c3 in vvenc::EncCu::xCheckRDCostIntra(vvenc::CodingStructure*&, vvenc::CodingStructure*&, vvenc::Partitioner&, vvenc::EncTestMode const&) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/EncCu.cpp
+    #11 0x63e16b5ddb03 in vvenc::EncCu::xCompressCU(vvenc::CodingStructure*&, vvenc::CodingStructure*&, vvenc::Partitioner&) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/EncCu.cpp:1110:11
+    #12 0x63e16b60c619 in vvenc::EncCu::xCheckModeSplitInternal(vvenc::CodingStructure*&, vvenc::CodingStructure*&, vvenc::Partitioner&, vvenc::EncTestMode const&, vvenc::ModeType, bool&) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/EncCu.cpp:1464:7
+    #13 0x63e16b60a309 in vvenc::EncCu::xCheckModeSplit(vvenc::CodingStructure*&, vvenc::CodingStructure*&, vvenc::Partitioner&, vvenc::EncTestMode const&) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/EncCu.cpp:1307:5
+    #14 0x63e16b5de2df in vvenc::EncCu::xCompressCU(vvenc::CodingStructure*&, vvenc::CodingStructure*&, vvenc::Partitioner&) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/EncCu.cpp:1150:9
+    #15 0x63e16b5d2d4d in vvenc::EncCu::xCompressCtu(vvenc::CodingStructure&, vvenc::UnitArea const&, unsigned int, int const*) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/EncCu.cpp:597:3
+    #16 0x63e16b5d0f48 in vvenc::EncCu::encodeCtu(vvenc::Picture*, int (&) [2], unsigned int, unsigned int) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/EncCu.cpp:541:3
+    #17 0x63e16b36e422 in bool vvenc::EncSlice::xProcessCtuTask<false>(int, void*) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/EncoderLib/EncSlice.cpp:1035:15
+    #18 0x63e16aa5115c in vvenc::NoMallocThreadPool::processTask(int, vvenc::NoMallocThreadPool::Slot&) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/Utilities/NoMallocThreadPool.cpp:342:24
+    #19 0x63e16aa4f818 in vvenc::NoMallocThreadPool::threadProc(int, vvenc::VVEncCfg const&) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/Utilities/NoMallocThreadPool.cpp:192:5
+    #20 0x63e16aa53ba2 in std::function<void ()>::operator()() const /usr/lib/gcc/x86_64-linux-gnu/16/../../../../include/c++/16/bits/std_function.h:581:9
+    #21 0x63e16aa53ba2 in vvenc::NoMallocThreadPool::PThread::PThread<void (vvenc::NoMallocThreadPool::*)(int, vvenc::VVEncCfg const&), vvenc::NoMallocThreadPool*, int&, vvenc::VVEncCfg const&>(void (vvenc::NoMallocThreadPool::*&&)(int, vvenc::VVEncCfg const&), vvenc::NoMallocThreadPool*&&, int&, vvenc::VVEncCfg const&)::'lambda'(void*)::operator()(void*) const /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/Utilities/NoMallocThreadPool.cpp:379:5
+    #22 0x63e16aa53b1b in vvenc::NoMallocThreadPool::PThread::PThread<void (vvenc::NoMallocThreadPool::*)(int, vvenc::VVEncCfg const&), vvenc::NoMallocThreadPool*, int&, vvenc::VVEncCfg const&>(void (vvenc::NoMallocThreadPool::*&&)(int, vvenc::VVEncCfg const&), vvenc::NoMallocThreadPool*&&, int&, vvenc::VVEncCfg const&)::'lambda'(void*)::__invoke(void*) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/Utilities/NoMallocThreadPool.cpp:375:30
+    #23 0x63e16a6ad93a in asan_thread_start(void*) asan_interceptors.cpp.o
+    #24 0x779cb3aa3db9 in start_thread nptl/pthread_create.c:454:8
+    #25 0x779cb3b3758b in __GI___clone3 misc/../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/CommonLib/DepQuant.cpp:769:46 
+/run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/CommonLib/CommonDef.h:702:25: runtime error: passing zero to __builtin_clz(), which is not a valid argument
+    #0 0x63e16b001c5a in vvenc::bit_scan_reverse(int) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/CommonLib/CommonDef.h:702:10
+    #1 0x63e16b001c5a in vvenc::floorLog2(int) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/CommonLib/CommonDef.h:774:10
+    #2 0x63e16b001c5a in vvenc::ceilLog2(unsigned int) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/CommonLib/CommonDef.h:816:24
+    #3 0x63e16b001c5a in vvenc::DQIntern::Quantizer::initQuantBlock(vvenc::TransformUnit const&, vvenc::ComponentID, vvenc::QpParam const&, double, int) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/CommonLib/DepQuant.cpp:770:35
+    #4 0x63e16b001f0c in vvenc::DQIntern::Quantizer::initQuantBlock(vvenc::TransformUnit const&, vvenc::ComponentID, vvenc::QpParam const&, double, vvenc::DQIntern::QuantBlockMemo&) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/CommonLib/DepQuant.cpp:789:5
+    #5 0x63e16b0068a5 in vvenc::DepQuant::xQuantDQ(vvenc::TransformUnit&, vvenc::AreaBuf<int const> const&, vvenc::ComponentID, vvenc::QpParam const&, double, vvenc::Ctx const&, int&, bool, int*) /run/media/user/8ed8205b-4114-4c2a-b2d0-e2ad6640262d/vvenc/vvenc_asan/source/Lib/CommonLib/DepQuant.cpp:1178:11
