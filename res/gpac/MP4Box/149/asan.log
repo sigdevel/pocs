@@ -1,0 +1,55 @@
+[32mTrack Importing RawVideo - Width 320 Height 240 FPS 30/1
+[0m[32mXMT: MPEG-4 (XMT) Scene Parsing
+[0m[33m[XMT Parsing] Warning: descriptor ES_Descriptor defined outside scene scope - skipping (line 27)
+[0m[33m[XMT Parsing] Warning: descriptor ES_Descriptor defined outside scene scope - skipping (line 37)
+[0mXMT Parsing: |==                  | (14/100)XMT Parsing: |=====               | (28/100)[31mService bifs-externproto-nood-lib.bt#GEOMETRY_PROTO Cannot find filter for service: Requested URL is not valid or cannot be found
+[0m[33m[XMT Parsing] Warning: Node N13 has been defined several times - IDs may get corrupted (line 303)
+[0m[33m[XMT Parsing] Warning: Unknown field "poinmp4vt" for node Coordinate2D - skipping (line 354)
+[0mXMT Parsing: |========            | (43/100)[33m[XMT Parsing] Warning: Node type Appearance doesn't match type Background2D of node N1 (line 409)
+[0mXMT Parsing: |===========         | (57/100)[33m[XMT Parsing] Warning: Node type VisibilitySensor doesn't match type Script of node N28 (line 548)
+[0mXMT Parsing: |==============      | (72/100)XMT Parsing: |=================   | (86/100)[33m[XMT Parsing] Warning: Cannot locate proto 3 - skipping (line 794)
+[0mXMT Parsing: |=================== | (99/100)XMT Parsing: |====================| (100/100)                                                   [33m[XMT Parsing] WARNING: OD ID 1 not assigned (line 804)
+[0m[33m[XMT Parsing] WARNING: OD ID 30 not assigned (line 804)
+[0m[31m[JS] [0m[31mTypeError: cannot set property '1' of undefined[0m[31m
+[0m[31m    at initialize (inline_script:1:873)
+
+[0m[31mService gpac:///run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/pocs/auxiliary_files/logo.png Cannot find filter for service: Requested URL is not valid or cannot be found
+[0m[31mService ../auxiliary_files/logo.png Cannot find filter for service: Requested URL is not valid or cannot be found
+[0mAddressSanitizer:DEADLYSIGNAL
+=================================================================
+==2481333==ERROR: AddressSanitizer: SEGV on unknown address (pc 0x790c21c58d57 bp 0x0ea183e98360 sp 0x7fff545a2690 T0)
+==2481333==The signal is caused by a READ memory access.
+==2481333==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.
+    #0 0x790c21c58d57 in gf_node_get_tag scenegraph/base_scenegraph.c:1347
+    #1 0x790c22501f95 in gf_sc_texture_get_handler compositor/texturing.c:370
+    #2 0x790c22495f46 in Bitmap_BuildGraph compositor/mpeg4_bitmap.c:57
+    #3 0x790c2249711c in TraverseBitmap compositor/mpeg4_bitmap.c:290
+    #4 0x790c21c5d5ec in gf_node_traverse scenegraph/base_scenegraph.c:1164
+    #5 0x790c224a159c in TraverseShape compositor/mpeg4_geometry_2d.c:126
+    #6 0x790c21c5d5ec in gf_node_traverse scenegraph/base_scenegraph.c:1164
+    #7 0x790c224ade03 in group_2d_traverse compositor/mpeg4_grouping.c:170
+    #8 0x790c21c5d5ec in gf_node_traverse scenegraph/base_scenegraph.c:1164
+    #9 0x790c2250ba04 in visual_2d_draw_frame compositor/visual_manager_2d.c:891
+    #10 0x790c22448deb in gf_sc_draw_scene compositor/compositor.c:2469
+    #11 0x790c22453be1 in gf_sc_render_frame compositor/compositor.c:2966
+    #12 0x790c22458abb in gf_sc_draw_frame compositor/compositor.c:345
+    #13 0x790c2274ded6 in compose_process filters/compose.c:111
+    #14 0x790c226eb2b3 in gf_filter_process_task filter_core/filter.c:3257
+    #15 0x790c226bfef1 in gf_fs_thread_proc filter_core/filter_session.c:2420
+    #16 0x790c226c4fae in gf_fs_run filter_core/filter_session.c:2728
+    #17 0x790c2226ce05 in gf_media_import media_tools/media_import.c:1639
+    #18 0x5b88bbfe0ecc in import_file /run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/applications/mp4box/fileimport.c:1733
+    #19 0x5b88bbf9baf9 in do_add_cat /run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/applications/mp4box/mp4box.c:4695
+    #20 0x5b88bbf9dfb3 in mp4box_main /run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/applications/mp4box/mp4box.c:6459
+    #21 0x790c2142a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #22 0x790c2142a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #23 0x5b88bbf7cf74 in _start (/run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/bin/gcc/MP4Box+0x50f74) (BuildId: e286271685c0dc408132a2b5b3ffa7c2f91595b5)
+
+==2481333==Register values:
+rax = 0x1d90690a7f43c1fe  rbx = 0x0000790c22493b50  rcx = 0x00000ea203e90370  rdx = 0x00000ead840fc4fe  
+rdi = 0xec834853fa1e0ff3  rsi = 0x00000000000000f3  rbp = 0x00000ea183e98360  rsp = 0x00007fff545a2690  
+ r8 = 0x0000790c215a0f40   r9 = 0x00000000fffffff3  r10 = 0x0000000000004000  r11 = 0x0000000000009a36  
+r12 = 0x0000758c207e0fa0  r13 = 0x0000750c1f4c1ba0  r14 = 0x0000767c207f4980  r15 = 0x0000752c207e73b0  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV scenegraph/base_scenegraph.c:1347 in gf_node_get_tag
+==2481333==ABORTING

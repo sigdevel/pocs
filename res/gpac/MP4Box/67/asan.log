@@ -1,0 +1,88 @@
+[32mTrack Importing RawVideo - Width 320 Height 240 FPS 30/1
+[0m[32mXMT: MPEG-4 (XMT) Scene Parsing
+[0m[33m[XMT Parsing] Invalid child descriptor (line 25)
+[0m[33m[XMT Parsing] Invalid child descriptor (line 27)
+[0mXMT Parsing: |===                 | (18/100)[33m[XMT Parsing] Warning: Unknown field "backColor" for node OrderedGroup - skipping (line 176)
+[0m[33m[XMT Parsing] Warning: Unknown field "url" for node OrderedGroup - skipping (line 176)
+[0m[33m[XMT Parsing] Warning: top-node already assigned - discarding node Background2D (line 177)
+[0m[33m[XMT Parsing] Warning: Unknown field "toNode" for node WorldInfo - skipping (line 178)
+[0m[33m[XMT Parsing] Warning: Unknown field "toField" for node WorldInfo - skipping (line 178)
+[0m[33m[XMT Parsing] Warning: top-node already assigned - discarding node WorldInfo (line 178)
+[0mXMT Parsing: |=======             | (36/100)[31mService bifs-externproto-nood-lib.bt#GEOMETRY_PROTO Cannot find filter for service: Requested URL is not valid or cannot be found
+[0m[33m[XMT Parsing] Warning: Node N13 has been defined several times - IDs may get corrupted (line 324)
+[0mXMT Parsing: |===========         | (55/100)XMT Parsing: |==============      | (73/100)[33m[XMT Parsing] Warning: fieldValue not a valid node (line 575)
+[0mXMT Parsing: |==================  | (92/100)[33m[XMT Parsing] Warning: fieldValue not a valid node (line 576)
+[0m[33m[XMT Parsing] Warning: fieldValue not a valid node (line 577)
+[0m[33m[XMT Parsing] Warning: fieldValue not a valid node (line 578)
+[0m[33m[XMT Parsing] Warning: fieldValue not a valid node (line 579)
+[0m[33m[XMT Parsing] Warning: fieldValue not a valid node (line 580)
+[0m[33m[XMT Parsing] Warning: fieldValue not a valid node (line 581)
+[0m[33m[XMT Parsing] Warning: fieldValue not a valid node (line 582)
+[0m[31m[XMT Parsing] Warning: node is not a valid node - skipping (line 583)
+[0mXMT Parsing: |==================  | (94/100)XMT Parsing: |====================| (100/100)                                                   [31m[XMT Parsing] Cannot resolve GF_Route DEF R1 (line 583)
+[0m[31mService gpac:///run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/pocs/auxiliary_files/logo.png Cannot find filter for service: Requested URL is not valid or cannot be found
+[0mImport: |                    | (00/100)=================================================================
+==2480841==ERROR: AddressSanitizer: heap-use-after-free on address 0x73ddc41ecd60 at pc 0x77adc565c3dd bp 0x7ffd2d382a10 sp 0x7ffd2d382a00
+READ of size 8 at 0x73ddc41ecd60 thread T0
+    #0 0x77adc565c3dc in gf_node_unregister scenegraph/base_scenegraph.c:746
+    #1 0x77adc5760018 in gf_sg_vrml_parent_destroy scenegraph/vrml_tools.c:168
+    #2 0x77adc56d4587 in Billboard_Del scenegraph/mpeg4_nodes.c:1963
+    #3 0x77adc56d4587 in gf_sg_mpeg4_node_del scenegraph/mpeg4_nodes.c:37540
+    #4 0x77adc565c167 in gf_node_unregister scenegraph/base_scenegraph.c:827
+    #5 0x77adc565f0d3 in gf_sg_reset scenegraph/base_scenegraph.c:545
+    #6 0x77adc565f0d3 in gf_sg_reset scenegraph/base_scenegraph.c:387
+    #7 0x77adc5f4e84b in gf_scene_disconnect compositor/scene.c:521
+    #8 0x77adc5f4304d in gf_odm_disconnect compositor/object_manager.c:172
+    #9 0x77adc614d03b in compose_finalize filters/compose.c:798
+    #10 0x77adc60c655c in gf_fs_del filter_core/filter_session.c:786
+    #11 0x77adc5c6e996 in gf_media_import media_tools/media_import.c:1679
+    #12 0x5ea4ff4d5ecc in import_file /run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/applications/mp4box/fileimport.c:1733
+    #13 0x5ea4ff490af9 in do_add_cat /run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/applications/mp4box/mp4box.c:4695
+    #14 0x5ea4ff492fb3 in mp4box_main /run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/applications/mp4box/mp4box.c:6459
+    #15 0x77adc4e2a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #16 0x77adc4e2a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #17 0x5ea4ff471f74 in _start (/run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/bin/gcc/MP4Box+0x50f74) (BuildId: e286271685c0dc408132a2b5b3ffa7c2f91595b5)
+
+0x73ddc41ecd60 is located 0 bytes inside of 32-byte region [0x73ddc41ecd60,0x73ddc41ecd80)
+freed by thread T0 here:
+    #0 0x77adc712a3ff in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:51
+    #1 0x77adc565c167 in gf_node_unregister scenegraph/base_scenegraph.c:827
+
+previously allocated by thread T0 here:
+    #0 0x77adc712b60f in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:67
+    #1 0x77adc56d22f4 in Script_Create scenegraph/mpeg4_nodes.c:12857
+    #2 0x77adc56d22f4 in gf_sg_mpeg4_node_new scenegraph/mpeg4_nodes.c:36866
+
+SUMMARY: AddressSanitizer: heap-use-after-free scenegraph/base_scenegraph.c:746 in gf_node_unregister
+Shadow bytes around the buggy address:
+  0x73ddc41eca80: fa fa 00 00 00 00 fa fa 00 00 00 00 fa fa 00 00
+  0x73ddc41ecb00: 00 00 fa fa 00 00 00 00 fa fa 00 00 00 00 fa fa
+  0x73ddc41ecb80: 00 00 00 00 fa fa 00 00 00 00 fa fa fd fd fd fa
+  0x73ddc41ecc00: fa fa fd fd fd fa fa fa fd fd fd fa fa fa fd fd
+  0x73ddc41ecc80: fd fa fa fa 00 00 00 00 fa fa 00 00 00 fa fa fa
+=>0x73ddc41ecd00: 00 00 00 00 fa fa 00 00 00 00 fa fa[fd]fd fd fd
+  0x73ddc41ecd80: fa fa fd fd fd fd fa fa fd fd fd fd fa fa 00 00
+  0x73ddc41ece00: 00 00 fa fa 00 00 00 fa fa fa 00 00 00 00 fa fa
+  0x73ddc41ece80: 00 00 00 fa fa fa fd fd fd fd fa fa fd fd fd fa
+  0x73ddc41ecf00: fa fa 00 00 00 00 fa fa 00 00 00 00 fa fa fd fd
+  0x73ddc41ecf80: fd fd fa fa fd fd fd fd fa fa fd fd fd fd fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==2480841==ABORTING
