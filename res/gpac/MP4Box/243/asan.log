@@ -1,0 +1,40 @@
+[33m[iso file] Movie header timescale is invalid (0) - defaulting to 600
+[0m[33m[iso file] Media header timescale is 0 - defaulting to 90000
+[0m[32m[iso file] Unknown box type 00000000 in parent minf
+[0m[32m[iso file] Unknown box type 00000000 in parent minf
+[0m[33m[ISO file] dataReferenceIndex set to 0 in sample entry, overriding to 1
+[0m[31m[iso file] Read Box type 00000000 (0x00000000) at position 422 has size 0 but is not at root/file level. Forbidden, skipping end of parent box !
+[0m[33m[iso file] Box "ec-3" (start 386) has 5 extra bytes
+[0m[31m[iso file] Missing DataInformationBox
+[0m[33m[IsoMedia] Track 1 is disabled but single track in file, considering it enabled
+[0m[33m[IsoMedia] Track 1 missing AC3/EC3 configuration !
+[0m[32m[Dasher] No template assigned, using $File$_dash$FS$$Number$
+[0m[37mDashing [AS#1.1 type=A seg=4 prog=90/90 time=3072/90000] period=1 time=0.03s prog=1[0m[37mDashing [AS#1.1 type=A seg=5 prog=90/90 time=4608/90000] period=1 time=0.05s prog=2[0m[31m[IsoMedia] File truncated, aborting read for track 1 after 6 / 132 samples
+[0m[37mDashing [AS#1.1 type=A done seg=6] period=1[0m[33m[MP4Mux] PID(s) configuration unknown on one or more inputs after 10s, aborting initial timing sync
+[0mAddressSanitizer:DEADLYSIGNAL
+=================================================================
+==1024305==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000060 (pc 0x77e91d61a675 bp 0x000000000000 sp 0x7ffea4878950 T0)
+==1024305==The signal is caused by a WRITE memory access.
+==1024305==Hint: address points to the zero page.
+    #0 0x77e91d61a675 in mp4_mux_initialize_movie filters/mux_isom.c:6610
+    #1 0x77e91d640944 in mp4_mux_process_fragmented filters/mux_isom.c:7308
+    #2 0x77e91d640944 in mp4_mux_process filters/mux_isom.c:8362
+    #3 0x77e91d2eafd3 in gf_filter_process_task filter_core/filter.c:3263
+    #4 0x77e91d2bfaa1 in gf_fs_thread_proc filter_core/filter_session.c:2420
+    #5 0x77e91d2c4b5e in gf_fs_run filter_core/filter_session.c:2728
+    #6 0x77e91cdac0f3 in gf_dasher_process media_tools/dash_segmenter.c:1274
+    #7 0x5902b798a6f9 in do_dash /run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/applications/mp4box/mp4box.c:4994
+    #8 0x5902b79a851c in mp4box_main /run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/applications/mp4box/mp4box.c:6513
+    #9 0x77e91c02a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #10 0x77e91c02a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #11 0x5902b7986fb4 in _start (/run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/bin/gcc/MP4Box+0x50fb4) (BuildId: a16c42bf1103f56fa2311d0a8075d6018189566e)
+
+==1024305==Register values:
+rax = 0x0000000000000000  rbx = 0x000075791b3f8180  rcx = 0x0000000000000000  rdx = 0x0000000000000000  
+rdi = 0x0000000000000060  rsi = 0x000075791b3f82a8  rbp = 0x0000000000000000  rsp = 0x00007ffea4878950  
+ r8 = 0x00000ea32367c1ca   r9 = 0x00000000464e414d  r10 = 0x0000000000000000  r11 = 0x000077e91c7724e0  
+r12 = 0x00000eab2367e970  r13 = 0x0000000000000001  r14 = 0x000075591b3f4b80  r15 = 0x000075591b3f4980  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV filters/mux_isom.c:6610 in mp4_mux_initialize_movie
+==1024305==ABORTING
+rc=1

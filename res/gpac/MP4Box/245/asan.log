@@ -1,0 +1,24 @@
+No program number specified, defaulting to first program
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==2923223==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000077 (pc 0x7ffb86352d5b bp 0x0f7f7075e3e0 sp 0x7ffc3ee93920 T0)
+==2923223==The signal is caused by a READ memory access.
+==2923223==Hint: address points to the zero page.
+    #0 0x7ffb86352d5b in gf_fileio_check utils/os_file.c:1070
+    #1 0x7ffb86352d5b in gf_fileio_check utils/os_file.c:1064
+    #2 0x7ffb86356337 in gf_fclose utils/os_file.c:1781
+    #3 0x5aa06452055b in dump_mpeg2_ts /run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/applications/mp4box/filedump.c:4691
+    #4 0x5aa0644f4068 in mp4box_main /run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/applications/mp4box/mp4box.c:6650
+    #5 0x7ffb85c2a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #6 0x7ffb85c2a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #7 0x5aa0644cefb4 in _start (/run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/bin/gcc/MP4Box+0x50fb4) (BuildId: a16c42bf1103f56fa2311d0a8075d6018189566e)
+
+==2923223==Register values:
+rax = 0x0000000000000000  rbx = 0x00007bfb83af1f00  rcx = 0x00000f7ff07563e8  rdx = 0x00000fff70bc26cd  
+rdi = 0x0000000000000077  rsi = 0x00000000000000f3  rbp = 0x00000f7f7075e3e0  rsp = 0x00007ffc3ee93920  
+ r8 = 0x00007ffb85da10c0   r9 = 0x00000000fffffff3  r10 = 0x0000000000000000  r11 = 0x00007ffb882cfbf0  
+r12 = 0x0000000000000077  r13 = 0x00007ffc3ee93940  r14 = 0x00007bfb83af1f60  r15 = 0x00000f7f707de000  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV utils/os_file.c:1070 in gf_fileio_check
+==2923223==ABORTING
+rc=1

@@ -1,0 +1,32 @@
+[33m[MPD] Wrong namespace found for DASH MPD - cannot parse
+[0m[32m[DASH] Setting up period start 0 duration 0 xlink none ID none
+[0mAddressSanitizer:DEADLYSIGNAL
+=================================================================
+==2923215==ERROR: AddressSanitizer: FPE on unknown address 0x746a9bada2fe (pc 0x746a9bada2fe bp 0x000000000001 sp 0x7fff38659570 T0)
+    #0 0x746a9bada2fe in gf_dash_get_timeline_duration media_tools/dash_client.c:1843
+    #1 0x746a9bada655 in gf_dash_get_segment_duration media_tools/dash_client.c:1891
+    #2 0x746a9baf6446 in gf_dash_setup_groups media_tools/dash_client.c:5675
+    #3 0x746a9bb1d1aa in gf_dash_setup_period media_tools/dash_client.c:6758
+    #4 0x746a9bb264fd in dash_setup_period_and_groups media_tools/dash_client.c:8275
+    #5 0x746a9bb264fd in gf_dash_process_internal media_tools/dash_client.c:8642
+    #6 0x746a9bb264fd in gf_dash_process media_tools/dash_client.c:8713
+    #7 0x746a9c028835 in dashdmx_process filters/dmx_dash.c:3298
+    #8 0x746a9beeafd3 in gf_filter_process_task filter_core/filter.c:3263
+    #9 0x746a9bebfaa1 in gf_fs_thread_proc filter_core/filter_session.c:2420
+    #10 0x746a9bec4b5e in gf_fs_run filter_core/filter_session.c:2728
+    #11 0x746a9ba6b58e in gf_media_import media_tools/media_import.c:1305
+    #12 0x59431ed3ad2d in convert_file_info /run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/applications/mp4box/fileimport.c:131
+    #13 0x59431ed09ff9 in mp4box_main /run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/applications/mp4box/mp4box.c:6662
+    #14 0x746a9ac2a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #15 0x746a9ac2a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #16 0x59431ece4fb4 in _start (/run/media/user/81c71df6-ca99-4d27-a7b6-55107e347080/gpac/runtime/gpac_asan/bin/gcc/MP4Box+0x50fb4) (BuildId: a16c42bf1103f56fa2311d0a8075d6018189566e)
+
+==2923215==Register values:
+rax = 0x0000000000000001  rbx = 0x0000709a99fea330  rcx = 0x0000000000000000  rdx = 0x0000000000000000  
+rdi = 0x0000709a99fea338  rsi = 0x0000000000000000  rbp = 0x0000000000000001  rsp = 0x00007fff38659570  
+ r8 = 0x0000000000000001   r9 = 0x0000706a98cdadb0  r10 = 0x0000718a9a017840  r11 = 0x00000e2b533fc0a8  
+r12 = 0x0000000000000000  r13 = 0x0000706a98cdadb0  r14 = 0x0000708a99fe2270  r15 = 0x0000706a98cdadc0  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: FPE media_tools/dash_client.c:1843 in gf_dash_get_timeline_duration
+==2923215==ABORTING
+rc=1
