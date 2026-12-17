@@ -3,3 +3,5 @@
 26.08-DEV-rev519-g8317a02d1-master
 
 https://github.com/gpac/gpac/issues/4140
+
+fix: http://localhost:8080/bug/Gpac/Mp4box/146
